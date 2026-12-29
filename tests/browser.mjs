@@ -73,7 +73,12 @@ try {
   const demo=await save('demo',australia)
   await page.locator('#zones summary').first().press('Enter')
   assert.equal(await page.locator('#zones code:visible').first().textContent(),demo.optimal.zones[0].proj)
+  // Exercise a resize callback with no layout box, as during initial load.
+  await el('plot').evaluate(svg=>{svg.style.display='none'})
+  await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))))
   await el('showRef').check()
+  await el('plot').evaluate(svg=>{svg.style.removeProperty('display')})
+  await page.waitForFunction(()=>document.querySelectorAll('#plot polyline').length===7)
   assert.equal(await page.locator('#plot polyline').count(),7)
   await el('probe').press('Home')
   assert.match(await el('readout').textContent(),/-43.700/)
