@@ -1,5 +1,7 @@
 # ConicSpan
 
+[Open ConicSpan · 在线体验](https://loaff123.github.io/conicspan/)
+
 A three-sheet atlas spanning 43.70° S to 9.86° S can keep the worst local scale error to **2,414.50 ppm**. Equal latitude widths with the sixths rule give **2,765.96 ppm**. Both designs use the same ellipsoid and the same number of separate grids.
 
 ConicSpan chooses latitude boundaries and two standard parallels per sheet for the Lambert conformal conic projection. Use it to explore the cost of fixing a seam or dropping a sheet. The optimisation covers every latitude in each band. Sampling is only for drawing the graph.
