@@ -146,6 +146,8 @@ function drawPlot() {
   if($('showRef').checked) series.push({zones:[reference],ppm:reference.ppm})
   const bound=Math.max(...series.map(s=>s.ppm))
   const w=root.clientWidth, left=bound>1e5?78:58,right=w-24
+  // A hidden panel has no drawable area. ResizeObserver redraws on reveal.
+  if(right<=left) return
   const x=d=>left+(right-left)*(d-south)/(north-south)
   const y=v=>110-v*86/bound
   const text=(x,y,s,anchor='middle')=>svg(root,'text',{x,y,fill:'#425960','text-anchor':anchor,'font-size':12},s)
