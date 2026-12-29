@@ -1,0 +1,20 @@
+{
+  "input": {
+    "south": 1,
+    "north": 80,
+    "lon": -105,
+    "ellipsoid": "WGS84",
+    "bands": 2,
+    "seams": [
+      30,
+      51.1
+    ],
+    "reference": [
+      49,
+      70
+    ]
+  },
+  "baseline": 88538.7380642705,
+  "refitOnly": 52219.946127854,
+  "both": 49394.29413365753
+}

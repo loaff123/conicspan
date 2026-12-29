@@ -1,0 +1,8 @@
+# ConicSpan release gates
+Fix these before implementation. Every failure blocks release.
+
+- On the EPSG 3112 latitude envelope, audit its published standard parallels and the USGS sixths rule. Optimise 1–8 bands on GRS80 or WGS84. Compare with equally divided latitudes (or minimum squared width on the same allowed seam list), sixths within each band. Report losses and ties too. Every recommendation must cover the whole interval, obey seam restrictions and match the chosen worst absolute point scale error to 0.01 ppm. Beat sixths in the single-band Australian case.
+- Cross-check exported definitions against PROJ at edges, interior and extrema for both hemispheres and ellipsoids. Require absolute disagreement under 0.01 ppm. Independently check optimal values on at least 100 seeded small seam problems by enumeration and high precision or independent numerical optimisation. Check free cuts against equal-error conditions and a separate solver. Preserve at least one corrupted report and detect it.
+- Same input CPU comparison at 300 allowed cuts and 8 bands. Median under 1 s, process peak RSS under 256 MiB on reference Linux Node. Record seeds, environment, raw timings and quality.
+- CLI, editable offline web app, English and 简中, subpath refresh, keyboard, desktop and phone screenshots, axe checks, successful downloads, no console errors or external dependencies. Reject malformed or unsupported input without stale results.
+- Independent review and fixes, English-first bilingual instructions, derivation and limits, rights check, clean archive replay. Deployment assessed separately.

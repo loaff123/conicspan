@@ -1,0 +1,12 @@
+{
+  "south": -43.7,
+  "north": -9.86,
+  "lon": 134,
+  "ellipsoid": "GRS80",
+  "bands": 3,
+  "seams": null,
+  "reference": [
+    -36,
+    -18
+  ]
+}

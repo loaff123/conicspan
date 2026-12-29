@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102c38">
+<title>ConicSpan · Lambert conformal conic planner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 44 44%22%3E%3Cpath fill=%22%23007264%22 d=%22M1 35L22 2L43 35Q22 48 1 35Z%22/%3E%3Cpath fill=%22none%22 stroke=%22white%22 stroke-width=%223%22 d=%22M10 27Q22 35 34 27%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header>
+<div class="wrap">
+<h1><svg aria-hidden="true" width="45" height="42" viewBox="0 0 45 42" fill="none" stroke="currentColor" stroke-width="2.3">
+<path d="M3 34 22 4l20 30Q22 45 3 34ZM22 4v35M10 23q12 7 25 0M15 15q7 4 15 0"/>
+<path d="M5 28Q22 38 40 28" stroke="#d64e24" stroke-width="4"/></svg>ConicSpan</h1>
+<span class="subtitle" data-t="sub"></span>
+<button id="language" type="button" lang="zh-Hans">简体中文</button>
+<button id="download" disabled><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg><span data-t="download"></span></button>
+</div>
+</header>
+<main class="wrap">
+<aside>
+<form id="planner" novalidate>
+<h2 data-t="design"></h2>
+<div class="examples">
+<button type="button" id="australia" data-t="australia"></button>
+<button type="button" id="northExample" data-t="northExample"></button>
+<button type="button" id="islands" data-t="islands"></button>
+</div>
+<p id="context"></p>
+<div class="fields">
+<label><span data-t="south"></span><input id="south" type="number" step="any" required></label>
+<label><span data-t="north"></span><input id="north" type="number" step="any" required></label>
+<label><span data-t="lon"></span><input id="lon" type="number" step="any" required></label>
+<label><span data-t="ellipsoid"></span><select id="ellipsoid"><option>GRS80</option><option>WGS84</option></select></label>
+</div>
+<p data-t="limits"></p>
+<label class="bands"><span data-t="bands"></span><input id="bands" type="number" min="1" max="8" required></label>
+<label><span data-t="seams"></span><textarea id="seams" rows="2"></textarea></label>
+<p data-t="seamHint"></p>
+<label><span data-t="reference"></span><input id="reference" required></label>
+<p data-t="refHint"></p>
+<div id="error" role="alert"></div>
+<button id="solve" type="submit"><span data-t="solve"></span><span aria-hidden="true">→</span></button>
+</form>
+</aside>
+<div class="output">
+<div role="status" id="status"></div>
+<div id="results" hidden>
+<section class="hero">
+<div class="metrics">
+<h2 data-t="worst"></h2>
+<div class="score"><strong id="opt"></strong> ppm</div>
+<div id="change"></div>
+<dl><dt data-t="baseline"></dt><dd id="base"></dd><dt data-t="refMetric"></dt><dd id="ref"></dd></dl>
+</div>
+<div class="atlas">
+<svg viewBox="0 0 340 202" id="atlas" aria-hidden="true"></svg>
+<div id="caption"></div></div>
+</section>
+<section class="chart">
+<h2 data-t="curve"></h2>
+<div class="legend"><span data-t="optimal"></span><span data-t="baseline"></span><label><input type="checkbox" id="showRef"><span data-t="refMetric"></span></label></div>
+<svg id="plot" role="img"></svg>
+<label class="probe"><span data-t="probe"></span><input type="range" min="0" max="10000" id="probe"><output for="probe" id="readout"></output></label>
+<p data-t="units"></p>
+</section>
+<section>
+<h2 data-t="frontier"></h2>
+<p data-t="frontHint"></p>
+<div id="frontier"></div>
+</section>
+<section>
+<h2 data-t="zones"></h2>
+<p data-t="zoneHint"></p>
+<div id="zones"></div>
+</section>
+</div>
+</div>
+</main>
+<footer class="wrap">
+<div data-t="note"></div>
+<a href="./LICENSE">MIT <span data-t="license"></span></a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Chromium 156.0.8078.79 local /conicspan/
+1280 reload, EN/ZH, three axe scans, keyboard, point scale, free and discrete zones, custom input, error recovery, 5 downloads, assets, clean console
+390 reload, EN/ZH, three axe scans, keyboard, point scale, free and discrete zones, custom input, error recovery, 5 downloads, assets, clean console
+320 reload, EN/ZH, three axe scans, keyboard, point scale, free and discrete zones, custom input, error recovery, 5 downloads, assets, clean console
